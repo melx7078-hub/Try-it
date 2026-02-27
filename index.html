@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Wen | Unconventional Design Agency</title>
+    <meta name="description" content="Wen is a design agency that embraces imperfection to create bold, memorable brand identities and digital experiences that break the mold.">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://wen.design/">
+    <meta property="og:title" content="Wen | Unconventional Design Agency">
+    <meta property="og:description" content="Embracing imperfection to create bold, memorable brands and digital experiences.">
+    <meta property="og:image" content="https://wen.design/og-image.jpg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://wen.design/">
+    <meta property="twitter:title" content="Wen | Unconventional Design Agency">
+    <meta property="twitter:description" content="Embracing imperfection to create bold, memorable brands and digital experiences.">
+    <meta property="twitter:image" content="https://wen.design/og-image.jpg">
+
+    <style>
+        /*
+        ============================================
+        DESIGN SYSTEM & CSS RESET
+        ============================================
+        */
+        :root {
+            /* Colors */
+            --color-primary: #FFD600; /* Yellow */
+            --color-secondary: #0052FF; /* Blue */
+            --color-accent: #FF3B30; /* Red */
+            --color-dark: #121212; /* Black */
+            --color-light: #F5F5F7; /* Off-white */
+            --color-text: #1D1D1F;
+            --color-text-light: #8A8A8E;
+            --glass-bg: rgba(245, 245, 247, 0.7);
+
+            /* Typography */
+            --font-family-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            
+            /* Fluid Font Sizes (Mobile First) */
+            --font-size-sm: clamp(0.8rem, 0.17vw + 0.76rem, 0.89rem);
+            --font-size-base: clamp(1rem, 0.34vw + 0.91rem, 1.19rem);
+            --font-size-md: clamp(1.25rem, 0.61vw + 1.1rem, 1.58rem);
+            --font-size-lg: clamp(1.56rem, 1vw + 1.31rem, 2.11rem);
+            --font-size-xl: clamp(1.95rem, 1.56vw + 1.56rem, 2.81rem);
+            --font-size-xxl: clamp(2.44rem, 2.38vw + 1.85rem, 3.75rem);
+
+            /* Font Weights */
+            --fw-regular: 400;
+            --fw-medium: 500;
+            --fw-bold: 700;
+            --fw-black: 900;
+            
+            /* Spacing */
+            --space-xs: 0.25rem; /* 4px */
+            --space-sm: 0.5rem;  /* 8px */
+            --space-md: 1rem;    /* 16px */
+            --space-lg: 1.5rem;  /* 24px */
+            --space-xl: 2rem;    /* 32px */
+            --space-xxl: 4rem;   /* 64px */
+
+            /* Layout */
+            --container-padding: var(--space-lg);
+            --border-radius-sm: 4px;
+            --border-radius-md: 8px;
+
+            /* Transitions */
+            --transition-fast: 200ms ease-in-out;
+            --transition-smooth: 400ms cubic-bezier(0.23, 1, 0.32, 1);
+
+            /* Shadows */
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        /* CSS Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family-sans);
+            font-size: var(--font-size-base);
+            line-height: 1.6;
+            background-color: var(--color-light);
+            color: var(--color-text);
+            overflow-x: hidden;
+            background-image: radial-gradient(var(--color-text-light) 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            background-attachment: fixed;
+            opacity: 0.98;
+        }
+
+        img, picture, video, canvas, svg {
+            display: block;
+            max-width: 100%;
+        }
+
+        input, button, textarea, select {
+            font: inherit;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            line-height: 1.2;
+            font-weight: var(--fw-bold);
+            overflow-wrap: break-word;
+        }
+
+        h1 { font-size: var(--font-size-xxl); font-weight: var(--fw-black); }
+        h2 { font-size: var(--font-size-xl); }
+        h3 { font-size: var(--font-size-lg); }
+
+        p { 
+            margin-bottom: var(--space-md);
+            max-width: 65ch;
+        }
+
+        a {
+            color: var(--color-secondary);
+            text-decoration: none;
+            transition: opacity var(--transition-fast);
+        }
+
+        a:hover {
+            opacity: 0.8;
+        }
+
+        a:active {
+            opacity: 0.7;
+        }
+
+        /*
+        ============================================
+        UTILITIES & ACCESSIBILITY
+        ============================================
+        */
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .skip-to-content {
+            position: absolute;
+            top: -100px;
+            left: 0;
+            background-color: var(--color-primary);
+            color: var(--color-dark);
+            padding: var(--space-sm) var(--space-md);
+            z-index: 9999;
+            transition: top var(--transition-smooth);
+            font-weight: var(--fw-bold);
+            border-bottom-right-radius: var(--border-radius-md);
+        }
+
+        .skip-to-content:focus {
+            top: 0;
+        }
+
+        /* Focus Indicator */
+        :focus-visible {
+            outline: 3px solid var(--color-secondary);
+            outline-offset: 3px;
+            border-radius: var(--border-radius-sm);
+        }
+        
+        /*
+        ============================================
+        ANIMATIONS
+        ============================================
+        */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 800ms cubic-bezier(0.16, 1, 0.3, 1), transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scale-up {
+            transform: scale(0.95);
+            transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .is-visible.scale-up {
+            transform: scale(1);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes pulse-slow {
+            0% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.1); opacity: 0.4; }
+            100% { transform: scale(1); opacity: 0.6; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .fade-in, .scale-up, .hero-shape {
+                transition: none !important;
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+
+        /*
+        ============================================
+        GLOBAL COMPONENTS
+        ============================================
+        */
+        .container {
+            width: 100%;
+            padding-left: var(--container-padding);
+            padding-right: var(--container-padding);
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section {
+            padding-top: var(--space-xxl);
+            padding-bottom: var(--space-xxl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-title {
+            margin-bottom: var(--space-xl);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 50%;
+            height: 4px;
+            background-color: var(--color-primary);
+            transition: width var(--transition-smooth);
+        }
+
+        .is-visible .section-title::after {
+            width: 100%;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: var(--space-md) var(--space-lg);
+            border: 2px solid var(--color-dark);
+            border-radius: var(--border-radius-sm);
+            background-color: var(--color-primary);
+            color: var(--color-dark);
+            font-weight: var(--fw-bold);
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            min-height: 44px;
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+        }
+
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0px var(--color-dark);
+        }
+
+        .btn:active {
+            transform: translate(0, 0);
+            box-shadow: none;
+        }
+
+        .btn--secondary {
+            background-color: transparent;
+            color: var(--color-dark);
+        }
+
+        /*
+        ============================================
+        HEADER
+        ============================================
+        */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: var(--space-md) var(--container-padding);
+            background-color: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .site-header__inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: var(--font-size-md);
+            font-weight: var(--fw-black);
+            color: var(--color-dark);
+            text-decoration: none;
+        }
+
+        .logo-dot {
+            color: var(--color-secondary);
+            display: inline-block;
+            animation: pulse-slow 2s infinite;
+        }
+
+        .header__cta {
+            padding: var(--space-sm) var(--space-md);
+            min-height: 40px;
+            background-color: var(--color-dark);
+            color: var(--color-light);
+            border-color: var(--color-dark);
+        }
+
+        .header__cta:hover {
+            background-color: var(--color-secondary);
+            border-color: var(--color-secondary);
+        }
+
+        /*
+        ============================================
+        HERO SECTION
+        ============================================
+        */
+        .hero {
+            padding-top: var(--space-xl);
+            padding-bottom: var(--space-xxl);
+        }
+
+        .hero__content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero__title {
+            margin-bottom: var(--space-md);
+            letter-spacing: -0.03em;
+        }
+
+        .hero__tagline {
+            font-size: var(--font-size-md);
+            color: var(--color-text-light);
+            max-width: 40ch;
+            margin-bottom: var(--space-xl);
+        }
+        
+        .hero__cta-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            align-items: flex-start;
+        }
+
+        .hero-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(50px);
+            opacity: 0.6;
+            animation: pulse-slow 8s infinite ease-in-out;
+        }
+
+        .shape-1 {
+            width: 250px;
+            height: 250px;
+            background-color: var(--color-primary);
+            top: -50px;
+            right: -80px;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background-color: var(--color-accent);
+            bottom: 10%;
+            left: -70px;
+            animation-delay: -2s;
+        }
+        
+        .shape-3 {
+            width: 220px;
+            height: 220px;
+            background-color: var(--color-secondary);
+            bottom: 30%;
+            right: -60px;
+            animation-delay: -4s;
+        }
+
+        /*
+        ============================================
+        SERVICES SECTION
+        ============================================
+        */
+        .services {
+            background-color: var(--color-dark);
+            color: var(--color-light);
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .services .section-title {
+            color: var(--color-light);
+        }
+
+        .services-grid {
+            display: grid;
+            gap: var(--space-lg);
+        }
+
+        .service-card {
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: var(--space-lg);
+            border-radius: var(--border-radius-md);
+            background-color: #1a1a1a;
+            transition: transform var(--transition-smooth), border-color var(--transition-smooth);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-primary);
+        }
+        
+        .service-card__icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--border-radius-sm);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .service-card:hover .service-card__icon {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .service-card__icon svg {
+             width: 28px;
+             height: 28px;
+        }
+        .icon--yellow { background-color: var(--color-primary); color: var(--color-dark); }
+        .icon--blue { background-color: var(--color-secondary); color: var(--color-light); }
+        .icon--red { background-color: var(--color-accent); color: var(--color-light); }
+
+        .service-card__title {
+            font-size: var(--font-size-md);
+            margin-bottom: var(--space-sm);
+            color: var(--color-light);
+        }
+
+        .service-card__description {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /*
+        ============================================
+        WORK SECTION
+        ============================================
+        */
+        .work-gallery {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: var(--space-lg);
+            padding: var(--space-sm) 0;
+            padding-left: var(--container-padding);
+            padding-right: var(--container-padding);
+            scrollbar-width: none; 
+            -ms-overflow-style: none; 
+        }
+        .work-gallery::-webkit-scrollbar {
+            display: none; 
+        }
+
+        .work-gallery-wrapper {
+            margin-left: calc(-1 * var(--container-padding));
+            margin-right: calc(-1 * var(--container-padding));
+        }
+
+        .work-card {
+            flex: 0 0 80%;
+            scroll-snap-align: start;
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow-md);
+            transition: transform var(--transition-smooth);
+        }
+
+        .work-card:hover {
+            transform: scale(0.98);
+        }
+
+        .work-card__image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            aspect-ratio: 4 / 3;
+            background-color: var(--color-text-light);
+            transition: transform 1s ease;
+        }
+
+        .work-card:hover .work-card__image {
+            transform: scale(1.1);
+        }
+
+        .work-card__overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: var(--space-md);
+            background: linear-gradient(0deg, rgba(18, 18, 18, 0.9) 0%, rgba(18, 18, 18, 0) 100%);
+            color: var(--color-light);
+            transform: translateY(20px);
+            transition: transform var(--transition-smooth);
+        }
+
+        .work-card:hover .work-card__overlay {
+            transform: translateY(0);
+        }
+        
+        .work-card__title {
+            font-size: var(--font-size-md);
+            margin: 0;
+        }
+
+        .work-card__category {
+            font-size: var(--font-size-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.8;
+        }
+        
+        .scroll-hint {
+            text-align: center;
+            margin-top: var(--space-lg);
+            color: var(--color-text-light);
+            font-style: italic;
+            animation: float 3s infinite ease-in-out;
+        }
+
+
+        /*
+        ============================================
+        PROCESS SECTION
+        ============================================
+        */
+
+        .process-list {
+            list-style: none;
+            counter-reset: process-counter;
+        }
+
+        .process-item {
+            padding: var(--space-lg);
+            border: 2px solid var(--color-dark);
+            border-radius: var(--border-radius-md);
+            position: relative;
+            margin-bottom: var(--space-lg);
+            background-color: var(--color-light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .process-item:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 8px 8px 0px var(--color-secondary);
+        }
+        
+        .process-item::before {
+            counter-increment: process-counter;
+            content: "0" counter(process-counter);
+            position: absolute;
+            top: -16px;
+            left: 16px;
+            background-color: var(--color-primary);
+            padding: 0 var(--space-sm);
+            font-size: var(--font-size-lg);
+            font-weight: var(--fw-bold);
+            color: var(--color-dark);
+            border: 2px solid var(--color-dark);
+        }
+        
+        .process-item__title {
+            font-size: var(--font-size-md);
+            margin-bottom: var(--space-sm);
+        }
+
+        /*
+        ============================================
+        CTA SECTION
+        ============================================
+        */
+        .cta-section {
+            background-color: var(--color-primary);
+            text-align: center;
+            background-image: radial-gradient(var(--color-accent) 2px, transparent 2px);
+            background-size: 32px 32px;
+        }
+
+        .cta-section__title {
+            color: var(--color-dark);
+            max-width: 20ch;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-section .btn {
+            background: var(--color-dark);
+            color: var(--color-light);
+        }
+
+        .cta-section .btn:hover {
+            background: var(--color-secondary);
+            box-shadow: 4px 4px 0px var(--color-light);
+        }
+        
+
+        /*
+        ============================================
+        FOOTER
+        ============================================
+        */
+        .site-footer {
+            background-color: var(--color-dark);
+            color: var(--color-light);
+            padding-top: var(--space-xxl);
+            padding-bottom: var(--space-xl);
+            text-align: center;
+        }
+        
+        .footer__logo {
+            font-size: var(--font-size-xl);
+            font-weight: var(--fw-black);
+            margin-bottom: var(--space-lg);
+        }
+
+        .footer__logo-dot {
+            color: var(--color-primary);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-lg);
+            list-style: none;
+            margin-bottom: var(--space-xl);
+        }
+
+        .social-links a {
+            color: var(--color-light);
+            display: block;
+            min-width: 44px;
+            min-height: 44px;
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            transition: color var(--transition-fast), transform var(--transition-fast);
+        }
+
+        .social-links a:hover {
+            color: var(--color-primary);
+            transform: translateY(-5px);
+        }
+
+        .social-links svg {
+            width: 24px;
+            height: 24px;
+        }
+        
+        .footer__copyright {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-light);
+        }
+
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="/" class="logo" aria-label="Wen Agency Home">Wen<span class="logo-dot">.</span></a>
+            <a href="#contact" class="btn header__cta">Contact</a>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <!-- HERO -->
+        <section class="section hero">
+            <div class="hero-shapes" aria-hidden="true">
+                <div class="hero-shape shape-1"></div>
+                <div class="hero-shape shape-2"></div>
+                <div class="hero-shape shape-3"></div>
+            </div>
+            <div class="container hero__content">
+                <h1 class="hero__title fade-in">Design with perfect imperfection<span class="logo-dot">.</span></h1>
+                <p class="hero__tagline fade-in" style="transition-delay: 100ms;">We build bold, unconventional brands that don't just fit in—they stand out and tell a story.</p>
+                <div class="hero__cta-group fade-in" style="transition-delay: 200ms;">
+                    <a href="#work" class="btn">View Our Work</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="section services">
+            <div class="container">
+                <h2 class="section-title fade-in">What We Make</h2>
+                <div class="services-grid">
+                    <div class="service-card fade-in scale-up" style="transition-delay: 100ms;">
+                        <div class="service-card__icon icon--yellow">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" role="img" aria-hidden="true"><path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m0 16a6 6 0 1 0 0-12 6 6 0 0 0 0 12"></path></svg>
+                        </div>
+                        <h3 class="service-card__title">Branding & Identity</h3>
+                        <p class="service-card__description">Crafting unique visual systems that capture your essence. From logos to complete brand guides.</p>
+                    </div>
+                    <div class="service-card fade-in scale-up" style="transition-delay: 200ms;">
+                        <div class="service-card__icon icon--blue">
+                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" role="img" aria-hidden="true"><path d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5m11 2h-4v2h4V5m0 4h-4v2h4V9m0 4h-4v2h4v-2M8 5a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1m0 4a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1m0 4a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1"></path></svg>
+                        </div>
+                        <h3 class="service-card__title">Web & Digital Design</h3>
+                        <p class="service-card__description">Creating intuitive, beautiful, and responsive websites and apps that your users will love.</p>
+                    </div>
+                    <div class="service-card fade-in scale-up" style="transition-delay: 300ms;">
+                        <div class="service-card__icon icon--red">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" role="img" aria-hidden="true"><path d="M4 6.382V17.618a2.001 2.001 0 0 0 3.033 1.713l10.034-5.636a2 2 0 0 0 0-3.426L7.033 4.669A2 2 0 0 0 4 6.382"></path></svg>
+                        </div>
+                        <h3 class="service-card__title">Motion & Animation</h3>
+                        <p class="service-card__description">Bringing your brand to life with engaging motion graphics for social media, ads, and interfaces.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORK -->
+        <section class="section" id="work">
+            <div class="container">
+                <h2 class="section-title fade-in">Imperfectly Crafted</h2>
+                <p class="fade-in" style="transition-delay: 100ms;">A collection of brands we helped find their voice. Swipe to explore.</p>
+            </div>
+            <div class="work-gallery-wrapper fade-in" style="transition-delay: 200ms;">
+                <div class="work-gallery" role="list">
+                    <div class="work-card" role="listitem">
+                        <img src="https://images.unsplash.com/photo-1558368404-59e343469853?q=80&w=480&auto=format&fit=crop" 
+                             alt="Abstract branding for a coffee company with bold yellow and black colors." 
+                             class="work-card__image" loading="lazy" width="480" height="360">
+                        <div class="work-card__overlay">
+                            <span class="work-card__category">Branding</span>
+                            <h3 class="work-card__title">Grind & Co.</h3>
+                        </div>
+                    </div>
+                    <div class="work-card" role="listitem">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=480&auto=format&fit=crop" 
+                             alt="Digital interface for a tech startup using fluid gradient meshes of blue and red." 
+                             class="work-card__image" loading="lazy" width="480" height="360">
+                        <div class="work-card__overlay">
+                            <span class="work-card__category">Web Design</span>
+                            <h3 class="work-card__title">FlowState</h3>
+                        </div>
+                    </div>
+                    <div class="work-card" role="listitem">
+                        <img src="https://images.unsplash.com/photo-1541417426545-5386b61b9a95?q=80&w=480&auto=format&fit=crop" 
+                             alt="Packaging design for a skincare brand with minimalist typography and red accents." 
+                             class="work-card__image" loading="lazy" width="480" height="360">
+                        <div class="work-card__overlay">
+                            <span class="work-card__category">Packaging</span>
+                            <h3 class="work-card__title">Aura Skincare</h3>
+                        </div>
+                    </div>
+                    <div class="work-card" role="listitem">
+                        <img src="https://images.unsplash.com/photo-1522204523234-8729aa6e3d5f?q=80&w=480&auto=format&fit=crop" 
+                             alt="An editorial magazine layout with high-contrast black and white photography." 
+                             class="work-card__image" loading="lazy" width="480" height="360">
+                        <div class="work-card__overlay">
+                            <span class="work-card__category">Editorial</span>
+                            <h3 class="work-card__title">The Columnist</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="scroll-hint container fade-in" aria-hidden="true">→</p>
+        </section>
+
+        <!-- PROCESS -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title fade-in">Our Messy Method</h2>
+                <ol class="process-list">
+                    <li class="process-item fade-in" style="transition-delay: 100ms;">
+                        <h3 class="process-item__title">Discover & Distort</h3>
+                        <p>We dive deep into your world, then turn everything on its head to find unexpected opportunities.</p>
+                    </li>
+                    <li class="process-item fade-in" style="transition-delay: 200ms;">
+                        <h3 class="process-item__title">Create & Critique</h3>
+                        <p>This is where the magic (and the mess) happens. We design, break, and rebuild until it feels right.</p>
+                    </li>
+                    <li class="process-item fade-in" style="transition-delay: 300ms;">
+                        <h3 class="process-item__title">Refine & Release</h3>
+                        <p>We polish the raw ideas into a final, powerful system and launch it into the world.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+        
+        <!-- CTA -->
+        <section class="section cta-section" id="contact">
+            <div class="container">
+                <h2 class="section-title cta-section__title fade-in">Ready to make something memorable?</h2>
+                <p class="fade-in" style="transition-delay: 100ms;">Let’s challenge the conventional and create work with character. Get in touch.</p>
+                <a href="mailto:hello@wen.design" class="btn fade-in" style="transition-delay: 200ms;">Start a Project</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer__logo">Wen<span class="footer__logo-dot">.</span></div>
+            <ul class="social-links" role="list">
+                <li>
+                    <a href="#" aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" role="img" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.012 3.584-.07 4.85c-.148 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.85s.012-3.584.07-4.85C2.18 3.854 3.726 2.31 6.98 2.163c1.266-.057 1.645-.069 4.85-.069zm0 1.802c-3.156 0-3.507.01-4.73.066-2.827.129-4.005 1.308-4.134 4.134-.056 1.223-.066 1.574-.066 4.73s.01 3.507.066 4.73c.129 2.827 1.308 4.005 4.134 4.134 1.223.056 1.574.066 4.73.066s3.507-.01 4.73-.066c2.827-.129 4.005-1.308 4.134-4.134.056-1.223.066-1.574.066-4.73s-.01-3.507-.066-4.73c-.129-2.827-1.308-4.005-4.134-4.134-1.223-.056-1.574-.066-4.73-.066zm0 2.88c-2.43 0-4.398 1.97-4.398 4.398s1.97 4.398 4.398 4.398 4.398-1.97 4.398-4.398S14.43 6.845 12 6.845zm0 7.009c-1.442 0-2.61-1.168-2.61-2.61s1.168-2.61 2.61-2.61 2.61 1.168 2.61 2.61-1.168 2.61-2.61 2.61zm4.846-7.859a1.148 1.148 0 1 0-2.296 0 1.148 1.148 0 0 0 2.296 0z"></path></svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" aria-label="X (formerly Twitter)">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" role="img" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" role="img" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.25 6.5 1.75 1.75 0 0 1 6.5 8.25zM19 19h-3v-4.75c0-1.4-.5-2.25-1.5-2.25s-1.5 1.25-1.5 2.25V19H10v-9h3v1.5c.5-.75 1.5-1.5 2.5-1.5s2.5 1.25 2.5 3.5V19z"></path></svg>
+                    </a>
+                </li>
+            </ul>
+            <p class="footer__copyright">&copy; <span id="year"></span> Wen. All Rights Reserved. <br>Design that dares.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set current year in footer
+            const yearSpan = document.getElementById('year');
+            if (yearSpan) {
+                yearSpan.textContent = new Date().getFullYear();
+            }
+
+            // Intersection Observer for fade-in animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observerCallback = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    } else {
+                        // Optional: remove to keep visible after first appearance
+                        // entry.target.classList.remove('is-visible');
+                    }
+                });
+            };
+
+            const observer = new IntersectionObserver(observerCallback, observerOptions);
+            const targets = document.querySelectorAll('.fade-in, .scale-up');
+            targets.forEach(target => observer.observe(target));
+
+            // Parallax mouse effect for hero shapes
+            document.addEventListener('mousemove', (e) => {
+                const shapes = document.querySelectorAll('.hero-shape');
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                
+                shapes.forEach((shape, index) => {
+                    const depth = (index + 1) * 20;
+                    const moveX = (x - 0.5) * depth;
+                    const moveY = (y - 0.5) * depth;
+                    shape.style.transform = `translate(${moveX}px, ${moveY}px)`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
