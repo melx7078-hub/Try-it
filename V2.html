@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CR7 — Cristiano Ronaldo · The Legend</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Barlow+Condensed:wght@300;400;600;700;800;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ═══════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════ */
+:root {
+  --void:    #000000;
+  --deep:    #05050A;
+  --carbon:  #0C0C14;
+  --dark:    #111118;
+  --mid:     #1A1A24;
+  --border:  rgba(255,255,255,0.07);
+  --gold:    #C8A951;
+  --gold-lt: #F0D060;
+  --gold-glow: rgba(200,169,81,0.25);
+  --red:     #C8102E;
+  --red-dk:  #8B0A1F;
+  --red-glow:rgba(200,16,46,0.3);
+  --white:   #FAFAFA;
+  --gray:    #888897;
+  --gray-dk: #3A3A4A;
+
+  --bebas:   'Bebas Neue', sans-serif;
+  --garamond:'Cormorant Garamond', serif;
+  --barlow:  'Barlow Condensed', sans-serif;
+  --body:    'Barlow', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--void);
+  color: var(--white);
+  font-family: var(--body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── CUSTOM CURSOR ─── */
+.cur { position:fixed; z-index:99999; pointer-events:none; mix-blend-mode:difference; }
+.cur-dot {
+  width:8px; height:8px; background:#fff; border-radius:50%;
+  transform:translate(-50%,-50%);
+  transition: width .3s, height .3s;
+}
+.cur-ring {
+  width:40px; height:40px;
+  border:1px solid rgba(200,169,81,.6);
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  transition: transform .18s ease, width .3s, height .3s;
+}
+
+/* ─── GRAIN ─── */
+body::after {
+  content:'';
+  position:fixed; inset:0; z-index:9998; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:.55;
+}
+
+/* ─── SCROLL PROGRESS ─── */
+#prog {
+  position:fixed; top:0; left:0; height:2px; z-index:9999;
+  background:linear-gradient(90deg, var(--red), var(--gold), var(--red));
+  width:0; transition:width .1s;
+}
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  padding:20px 32px;
+  display:flex; align-items:center; justify-content:space-between;
+  background:linear-gradient(to bottom, rgba(0,0,0,.95), transparent);
+}
+.nav-brand {
+  font-family:var(--bebas); font-size:1.6rem; letter-spacing:.12em;
+  color:var(--white); text-decoration:none;
+}
+.nav-brand em { color:var(--gold); font-style:normal; }
+.nav-links { display:none; gap:32px; list-style:none; }
+.nav-links a {
+  font-family:var(--barlow); font-weight:600; font-size:.75rem;
+  letter-spacing:.18em; text-transform:uppercase;
+  color:var(--gray); text-decoration:none;
+  transition:color .3s;
+}
+.nav-links a:hover { color:var(--gold); }
+.nav-num {
+  font-family:var(--bebas); font-size:1.1rem; letter-spacing:.1em;
+  color:var(--red); border:1px solid var(--red);
+  padding:4px 14px;
+}
+@media(min-width:768px){
+  .nav-links { display:flex; }
+  nav { padding:22px 56px; }
+}
+
+/* ═══════════════════════════════════════════
+   HERO — CINEMATIC FULL SCREEN
+═══════════════════════════════════════════ */
+.hero {
+  position:relative; min-height:100dvh;
+  display:flex; flex-direction:column;
+  justify-content:center; align-items:center;
+  text-align:center;
+  overflow:hidden;
+  padding:100px 24px 80px;
+}
+
+/* Particle canvas */
+#canvas { position:absolute; inset:0; z-index:0; pointer-events:none; }
+
+/* Background gradients */
+.hero-glow-red {
+  position:absolute; z-index:0; pointer-events:none;
+  width:700px; height:700px;
+  background:radial-gradient(circle, rgba(200,16,46,.18) 0%, transparent 65%);
+  top:-200px; left:-200px;
+  animation:glowDrift 14s ease-in-out infinite alternate;
+}
+.hero-glow-gold {
+  position:absolute; z-index:0; pointer-events:none;
+  width:600px; height:600px;
+  background:radial-gradient(circle, rgba(200,169,81,.12) 0%, transparent 65%);
+  bottom:-150px; right:-100px;
+  animation:glowDrift 18s ease-in-out infinite alternate-reverse;
+}
+@keyframes glowDrift {
+  to { transform:translate(80px,60px) scale(1.15); }
+}
+
+/* CR7 background watermark */
+.hero-watermark {
+  position:absolute; z-index:0; pointer-events:none;
+  font-family:var(--bebas);
+  font-size:clamp(14rem, 38vw, 36rem);
+  letter-spacing:-.02em; line-height:1;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(200,169,81,.08);
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  white-space:nowrap;
+  user-select:none;
+  animation:watermarkPulse 6s ease-in-out infinite;
+}
+@keyframes watermarkPulse {
+  0%,100%{ -webkit-text-stroke-color:rgba(200,169,81,.06); }
+  50%    { -webkit-text-stroke-color:rgba(200,169,81,.14); }
+}
+
+/* Diagonal accent line */
+.hero::before {
+  content:'';
+  position:absolute; z-index:1; pointer-events:none;
+  width:2px; height:200px;
+  background:linear-gradient(to bottom, transparent, var(--gold), transparent);
+  top:0; left:50%; transform:translateX(-50%);
+  animation:lineReveal 2s 0.5s ease forwards;
+  transform-origin:top center;
+  opacity:0;
+}
+@keyframes lineReveal {
+  from { opacity:0; height:0; }
+  to   { opacity:1; height:200px; }
+}
+
+/* Hero content */
+.hero-content { position:relative; z-index:2; }
+
+.hero-intro {
+  font-family:var(--barlow); font-weight:600; font-size:.72rem;
+  letter-spacing:.4em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:20px;
+  display:flex; align-items:center; justify-content:center; gap:16px;
+  opacity:0; animation:fadeSlideUp .8s .4s ease forwards;
+}
+.hero-intro::before, .hero-intro::after {
+  content:''; display:block; width:40px; height:1px;
+  background:var(--gold); opacity:.5;
+}
+
+.hero-name {
+  font-family:var(--bebas);
+  font-size:clamp(3.5rem, 14vw, 10rem);
+  letter-spacing:.06em; line-height:.92;
+  color:var(--white);
+  text-shadow:0 0 120px rgba(200,169,81,.2);
+  opacity:0; animation:fadeSlideUp .9s .7s ease forwards;
+}
+.hero-name .cr { color:var(--gold); display:block; }
+.hero-name .ronaldo { display:block; }
+
+.hero-num {
+  font-family:var(--bebas);
+  font-size:clamp(5rem, 22vw, 16rem);
+  color:transparent;
+  -webkit-text-stroke:2px var(--red);
+  line-height:.85;
+  text-shadow:0 0 80px rgba(200,16,46,.4);
+  opacity:0; animation:fadeSlideUp 1s 1s ease forwards;
+  letter-spacing:-.02em;
+}
+
+.hero-tagline {
+  font-family:var(--garamond); font-weight:300; font-style:italic;
+  font-size:clamp(1rem, 3vw, 1.6rem);
+  color:rgba(250,250,250,.55); line-height:1.6;
+  margin-top:28px; margin-bottom:40px;
+  opacity:0; animation:fadeSlideUp .8s 1.3s ease forwards;
+}
+.hero-tagline strong { color:var(--gold-lt); font-style:normal; font-weight:400; }
+
+.hero-kpis {
+  display:flex; flex-wrap:wrap; gap:2px; justify-content:center;
+  opacity:0; animation:fadeSlideUp .8s 1.6s ease forwards;
+}
+.kpi {
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--border);
+  padding:16px 22px; text-align:center;
+  min-width:100px;
+  position:relative; overflow:hidden;
+  transition:all .4s;
+}
+.kpi::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform:scaleX(0); transform-origin:center;
+  transition:transform .4s;
+}
+.kpi:hover { background:rgba(200,169,81,.06); }
+.kpi:hover::before { transform:scaleX(1); }
+.kpi-num {
+  font-family:var(--bebas); font-size:2rem; line-height:1;
+  color:var(--gold); letter-spacing:.04em;
+}
+.kpi-label {
+  font-family:var(--barlow); font-weight:600; font-size:.6rem;
+  letter-spacing:.15em; text-transform:uppercase;
+  color:var(--gray); margin-top:4px;
+}
+
+.scroll-indicator {
+  position:absolute; bottom:36px; left:50%; transform:translateX(-50%);
+  z-index:2; text-align:center;
+  opacity:0; animation:fadeSlideUp .8s 2s ease forwards;
+}
+.scroll-indicator span {
+  font-family:var(--barlow); font-weight:600; font-size:.6rem;
+  letter-spacing:.25em; color:var(--gray); text-transform:uppercase;
+  display:block; margin-bottom:10px;
+}
+.scroll-line {
+  width:1px; height:50px; background:linear-gradient(to bottom, var(--gold), transparent);
+  margin:0 auto; animation:scrollBounce 2s ease-in-out infinite;
+}
+@keyframes scrollBounce {
+  0%,100%{ opacity:.4; height:50px; }
+  50%    { opacity:1;  height:70px; }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity:0; transform:translateY(30px); filter:blur(4px); }
+  to   { opacity:1; transform:translateY(0);    filter:blur(0); }
+}
+
+/* ═══════════════════════════════════════════
+   SECTION SHARED
+═══════════════════════════════════════════ */
+.reveal { opacity:0; transform:translateY(40px); transition:opacity .9s ease, transform .9s ease; }
+.reveal.visible { opacity:1; transform:none; }
+.reveal-left { opacity:0; transform:translateX(-40px); transition:opacity .9s ease, transform .9s ease; }
+.reveal-left.visible { opacity:1; transform:none; }
+.reveal-right { opacity:0; transform:translateX(40px); transition:opacity .9s ease, transform .9s ease; }
+.reveal-right.visible { opacity:1; transform:none; }
+
+.section-label {
+  font-family:var(--barlow); font-weight:600; font-size:.68rem;
+  letter-spacing:.35em; text-transform:uppercase; color:var(--red);
+  display:flex; align-items:center; gap:14px; margin-bottom:16px;
+}
+.section-label::before {
+  content:''; display:block; width:30px; height:1px; background:var(--red);
+}
+.section-heading {
+  font-family:var(--bebas);
+  font-size:clamp(2.4rem, 8vw, 6rem);
+  letter-spacing:.04em; line-height:.95;
+  color:var(--white);
+}
+.section-heading em { color:var(--gold); font-style:normal; }
+.section-body {
+  font-family:var(--body); font-weight:300;
+  font-size:clamp(.9rem, 1.8vw, 1.05rem); line-height:1.9;
+  color:rgba(250,250,250,.55);
+}
+
+/* ═══════════════════════════════════════════
+   ORIGIN SECTION
+═══════════════════════════════════════════ */
+.origin-section {
+  position:relative; z-index:1;
+  padding:120px 32px;
+  background:var(--deep);
+  overflow:hidden;
+}
+.origin-section::before {
+  content:'MADEIRA';
+  position:absolute; right:-5%; bottom:-10%;
+  font-family:var(--bebas); font-size:18vw;
+  color:transparent; -webkit-text-stroke:1px rgba(255,255,255,.03);
+  pointer-events:none; user-select:none; white-space:nowrap;
+}
+.origin-inner {
+  max-width:1100px; margin:0 auto;
+  display:grid; grid-template-columns:1fr;
+  gap:60px; align-items:start;
+}
+@media(min-width:900px){
+  .origin-inner { grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+}
+.origin-visual {
+  position:relative;
+}
+.origin-box {
+  background:var(--carbon);
+  border:1px solid var(--border);
+  padding:40px 32px;
+  position:relative;
+}
+.origin-box::before {
+  content:''; position:absolute; top:-1px; left:0; width:60%; height:1px;
+  background:linear-gradient(90deg, var(--gold), transparent);
+}
+.origin-box::after {
+  content:''; position:absolute; bottom:-1px; right:0; width:60%; height:1px;
+  background:linear-gradient(90deg, transparent, var(--red));
+}
+.origin-flag {
+  display:flex; gap:3px; margin-bottom:28px;
+}
+.flag-stripe { width:6px; height:44px; border-radius:1px; }
+.flag-stripe.green { background:#006600; }
+.flag-stripe.red   { background:#c8102e; }
+.birth-date {
+  font-family:var(--bebas); font-size:3.5rem; color:var(--gold);
+  letter-spacing:.04em; line-height:1; margin-bottom:6px;
+}
+.birth-place {
+  font-family:var(--barlow); font-weight:600; font-size:.75rem;
+  letter-spacing:.2em; text-transform:uppercase; color:var(--gray);
+}
+.origin-divider {
+  width:40px; height:1px; background:var(--gold-glow); margin:24px 0;
+}
+.origin-quote {
+  font-family:var(--garamond); font-style:italic;
+  font-size:clamp(1rem, 2.5vw, 1.25rem);
+  color:rgba(250,250,250,.7); line-height:1.8;
+}
+.origin-quote strong { color:var(--gold-lt); font-style:normal; font-weight:400; }
+
+.poverty-tag {
+  display:inline-block; margin-top:20px;
+  font-family:var(--barlow); font-weight:700; font-size:.65rem;
+  letter-spacing:.2em; text-transform:uppercase;
+  color:var(--red); border:1px solid rgba(200,16,46,.3);
+  padding:6px 14px;
+}
+
+/* ═══════════════════════════════════════════
+   CAREER TIMELINE
+═══════════════════════════════════════════ */
+.timeline-section {
+  position:relative; z-index:1;
+  padding:120px 32px;
+  background:var(--void);
+  overflow:hidden;
+}
+.timeline-section::before {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:1px;
+  background:linear-gradient(to bottom, transparent, rgba(200,169,81,.15), transparent);
+  pointer-events:none;
+}
+.timeline-inner { max-width:960px; margin:0 auto; }
+.timeline-header { margin-bottom:80px; }
+
+.timeline { position:relative; }
+.timeline::before {
+  content:''; position:absolute;
+  left:24px; top:0; bottom:0; width:1px;
+  background:linear-gradient(to bottom, var(--red), rgba(200,169,81,.3), var(--red));
+}
+@media(min-width:640px){
+  .timeline::before { left:50%; transform:translateX(-50%); }
+}
+
+.tl-item {
+  display:grid; grid-template-columns:60px 1fr;
+  gap:28px; margin-bottom:56px;
+  opacity:0; transform:translateX(-24px);
+  transition:all .7s ease;
+}
+.tl-item.visible { opacity:1; transform:none; }
+@media(min-width:640px){
+  .tl-item { grid-template-columns:1fr 60px 1fr; gap:0; }
+  .tl-item:nth-child(even) .tl-content { grid-column:1; text-align:right; padding-right:48px; }
+  .tl-item:nth-child(even) .tl-club { grid-column:2; }
+  .tl-item:nth-child(even) .tl-details { grid-column:3; padding-left:48px; }
+  .tl-item:nth-child(odd) .tl-content { grid-column:3; padding-left:48px; }
+  .tl-item:nth-child(odd) .tl-club { grid-column:2; }
+  .tl-item:nth-child(odd) .tl-details { display:none; }
+  .tl-item { align-items:center; }
+}
+
+.tl-club {
+  display:flex; flex-direction:column; align-items:center;
+  justify-content:center; position:relative; z-index:2;
+}
+.tl-dot {
+  width:16px; height:16px; border-radius:50%;
+  background:var(--void); border:2px solid var(--gold);
+  box-shadow:0 0 16px rgba(200,169,81,.5);
+  transition:transform .3s, box-shadow .3s;
+}
+.tl-item:hover .tl-dot {
+  transform:scale(1.5);
+  box-shadow:0 0 28px rgba(200,169,81,.8);
+}
+.tl-club-badge {
+  margin-top:10px;
+  width:40px; height:40px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.2rem;
+  border:1px solid var(--border);
+}
+.tl-content { padding-left:24px; }
+@media(min-width:640px){ .tl-content { padding-left:0; } }
+
+.tl-year {
+  font-family:var(--bebas); font-size:1rem; letter-spacing:.15em;
+  color:var(--gold); margin-bottom:4px;
+}
+.tl-club-name {
+  font-family:var(--bebas); font-size:1.8rem; letter-spacing:.04em;
+  color:var(--white); margin-bottom:8px; line-height:1;
+}
+.tl-body {
+  font-family:var(--body); font-weight:300; font-size:.85rem;
+  color:var(--gray); line-height:1.75;
+}
+.tl-trophies {
+  display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;
+}
+.tl-trophy {
+  font-family:var(--barlow); font-weight:700; font-size:.6rem;
+  letter-spacing:.1em; text-transform:uppercase;
+  padding:4px 10px; background:rgba(200,16,46,.12);
+  border:1px solid rgba(200,16,46,.25); color:var(--red);
+}
+.tl-goals {
+  font-family:var(--bebas); font-size:.85rem; letter-spacing:.08em;
+  color:rgba(200,169,81,.6); margin-top:6px;
+}
+
+/* ═══════════════════════════════════════════
+   ATTRIBUTES — RADAR SECTION
+═══════════════════════════════════════════ */
+.attributes-section {
+  position:relative; z-index:1;
+  padding:120px 32px;
+  background:var(--carbon);
+  overflow:hidden;
+}
+.attributes-section::before {
+  content:'STATS';
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  font-family:var(--bebas); font-size:30vw;
+  color:transparent; -webkit-text-stroke:1px rgba(255,255,255,.02);
+  pointer-events:none; user-select:none; white-space:nowrap;
+}
+.attr-inner {
+  max-width:1100px; margin:0 auto;
+  display:grid; grid-template-columns:1fr;
+  gap:60px; align-items:center;
+}
+@media(min-width:900px){
+  .attr-inner { grid-template-columns:1fr 1fr; gap:80px; }
+}
+
+.attr-bars { display:flex; flex-direction:column; gap:22px; }
+.attr-row { position:relative; }
+.attr-meta {
+  display:flex; justify-content:space-between; align-items:baseline;
+  margin-bottom:8px;
+}
+.attr-name {
+  font-family:var(--barlow); font-weight:700; font-size:.8rem;
+  letter-spacing:.15em; text-transform:uppercase; color:var(--white);
+}
+.attr-val {
+  font-family:var(--bebas); font-size:1.5rem; color:var(--gold);
+  letter-spacing:.04em;
+}
+.attr-track {
+  width:100%; height:3px;
+  background:rgba(255,255,255,.06);
+  position:relative; overflow:visible;
+}
+.attr-fill {
+  height:100%;
+  background:linear-gradient(90deg, var(--red), var(--gold));
+  width:0; transition:width 1.4s cubic-bezier(.22,1,.36,1);
+  position:relative;
+}
+.attr-fill::after {
+  content:''; position:absolute;
+  right:-3px; top:-4px;
+  width:10px; height:10px; border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 12px var(--gold);
+}
+
+/* Spider graph area */
+#radar-canvas {
+  width:100%; max-width:360px; margin:0 auto; display:block;
+  opacity:.9;
+}
+
+/* ═══════════════════════════════════════════
+   RECORDS WALL
+═══════════════════════════════════════════ */
+.records-section {
+  position:relative; z-index:1;
+  padding:120px 32px;
+  background:var(--void);
+  overflow:hidden;
+}
+.records-inner { max-width:1100px; margin:0 auto; }
+.records-header { text-align:center; margin-bottom:72px; }
+.records-grid {
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:2px;
+}
+@media(min-width:640px){ .records-grid { grid-template-columns:repeat(3, 1fr); } }
+@media(min-width:900px){ .records-grid { grid-template-columns:repeat(4, 1fr); } }
+
+.record-card {
+  background:var(--carbon);
+  border:1px solid var(--border);
+  padding:32px 20px; text-align:center;
+  position:relative; overflow:hidden;
+  transition:all .4s;
+  opacity:0; transform:scale(.92);
+}
+.record-card.visible { opacity:1; transform:scale(1); }
+.record-card::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg, rgba(200,169,81,.06) 0%, transparent 60%);
+  opacity:0; transition:opacity .4s;
+}
+.record-card:hover { border-color:rgba(200,169,81,.25); }
+.record-card:hover::before { opacity:1; }
+.record-card.highlight {
+  background:var(--dark);
+  border-color:var(--gold);
+  box-shadow:0 0 40px rgba(200,169,81,.15);
+}
+.rec-icon { font-size:1.6rem; margin-bottom:12px; display:block; }
+.rec-num {
+  font-family:var(--bebas); font-size:clamp(2rem, 6vw, 3.2rem);
+  line-height:1; letter-spacing:.03em; margin-bottom:6px;
+  color:var(--gold);
+}
+.record-card.highlight .rec-num { color:var(--gold-lt); }
+.rec-label {
+  font-family:var(--barlow); font-weight:600; font-size:.62rem;
+  letter-spacing:.15em; text-transform:uppercase; color:var(--gray);
+}
+.record-card.highlight .rec-label { color:rgba(240,208,96,.7); }
+.rec-note {
+  font-family:var(--body); font-weight:300; font-size:.7rem;
+  color:rgba(255,255,255,.25); margin-top:8px; line-height:1.5;
+}
+
+/* ═══════════════════════════════════════════
+   MINDSET / PHILOSOPHY
+═══════════════════════════════════════════ */
+.mindset-section {
+  position:relative; z-index:1;
+  padding:120px 32px;
+  background:var(--dark);
+  overflow:hidden;
+}
+.mindset-section::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(200,16,46,.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(200,169,81,.06) 0%, transparent 50%);
+}
+.mindset-inner { max-width:1000px; margin:0 auto; }
+.quotes-grid { display:flex; flex-direction:column; gap:2px; }
+
+.quote-block {
+  border-left:2px solid;
+  padding:32px 32px;
+  background:rgba(255,255,255,.02);
+  transition:all .4s;
+  opacity:0; transform:translateX(-20px);
+}
+.quote-block.visible { opacity:1; transform:none; }
+.quote-block:hover { background:rgba(255,255,255,.04); }
+.quote-block:nth-child(1) { border-color:var(--gold); }
+.quote-block:nth-child(2) { border-color:var(--red); }
+.quote-block:nth-child(3) { border-color:rgba(200,169,81,.4); }
+.quote-block:nth-child(4) { border-color:rgba(200,16,46,.4); }
+
+.quote-text {
+  font-family:var(--garamond); font-weight:300; font-style:italic;
+  font-size:clamp(1.1rem, 2.5vw, 1.5rem);
+  color:var(--white); line-height:1.7; margin-bottom:16px;
+}
+.quote-attr {
+  font-family:var(--barlow); font-weight:700; font-size:.65rem;
+  letter-spacing:.2em; text-transform:uppercase; color:var(--gold);
+}
+
+/* Work ethic banner */
+.work-banner {
+  margin-top:60px;
+  background:var(--red);
+  padding:40px 32px;
+  display:grid; grid-template-columns:1fr;
+  gap:20px; align-items:center;
+  position:relative; overflow:hidden;
+}
+@media(min-width:640px){
+  .work-banner { grid-template-columns:1fr 1fr 1fr; }
+}
+.work-banner::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(90deg, rgba(0,0,0,.3) 0%, transparent 50%);
+}
+.work-stat { position:relative; z-index:1; text-align:center; }
+.work-stat-num {
+  font-family:var(--bebas); font-size:3rem; color:var(--white);
+  letter-spacing:.04em; line-height:1; display:block;
+}
+.work-stat-label {
+  font-family:var(--barlow); font-weight:600; font-size:.65rem;
+  letter-spacing:.15em; text-transform:uppercase;
+  color:rgba(255,255,255,.65); margin-top:4px;
+}
+
+/* ═══════════════════════════════════════════
+   TROPHIES
+═══════════════════════════════════════════ */
+.trophies-section {
+  position:relative; z-index:1;
+  padding:120px 32px;
+  background:var(--carbon);
+  overflow:hidden;
+}
+.trophies-inner { max-width:1100px; margin:0 auto; }
+.trophies-header { margin-bottom:72px; }
+.trophies-grid {
+  display:grid; grid-template-columns:1fr;
+  gap:2px;
+}
+@media(min-width:640px){ .trophies-grid { grid-template-columns:repeat(2,1fr); } }
+@media(min-width:900px){ .trophies-grid { grid-template-columns:repeat(3,1fr); } }
+
+.trophy-card {
+  position:relative; overflow:hidden;
+  padding:36px 28px;
+  background:var(--dark);
+  border:1px solid var(--border);
+  transition:all .4s;
+  opacity:0; transform:translateY(20px);
+}
+.trophy-card.visible { opacity:1; transform:none; }
+.trophy-card:hover { border-color:rgba(200,169,81,.3); background:var(--mid); }
+.trophy-card::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform:scaleX(0); transform-origin:center;
+  transition:transform .5s;
+}
+.trophy-card:hover::after { transform:scaleX(1); }
+
+.trophy-icon { font-size:2.2rem; margin-bottom:16px; display:block; }
+.trophy-count {
+  font-family:var(--bebas); font-size:3.5rem; color:var(--gold);
+  letter-spacing:.03em; line-height:1; margin-bottom:4px;
+}
+.trophy-name {
+  font-family:var(--barlow); font-weight:700; font-size:.82rem;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--white);
+  margin-bottom:8px;
+}
+.trophy-desc {
+  font-family:var(--body); font-weight:300; font-size:.8rem;
+  color:var(--gray); line-height:1.65;
+}
+.trophy-badge {
+  position:absolute; top:20px; right:20px;
+  font-family:var(--bebas); font-size:.65rem; letter-spacing:.12em;
+  color:var(--red); border:1px solid rgba(200,16,46,.3);
+  padding:3px 8px;
+}
+
+/* ═══════════════════════════════════════════
+   SPEED & PHYSICAL
+═══════════════════════════════════════════ */
+.physical-section {
+  position:relative; z-index:1;
+  padding:120px 32px;
+  background:var(--void);
+  overflow:hidden;
+}
+.physical-inner {
+  max-width:1100px; margin:0 auto;
+  display:grid; grid-template-columns:1fr;
+  gap:60px; align-items:center;
+}
+@media(min-width:900px){
+  .physical-inner { grid-template-columns:1fr 1fr; gap:80px; }
+}
+
+.speed-visual {
+  position:relative;
+}
+.speedometer-wrap { position:relative; text-align:center; }
+#speedCanvas { width:100%; max-width:320px; margin:0 auto; display:block; }
+.speed-center {
+  position:absolute; top:57%; left:50%; transform:translate(-50%,-50%);
+  text-align:center;
+}
+.speed-num {
+  font-family:var(--bebas); font-size:3.5rem; color:var(--gold);
+  letter-spacing:.02em; line-height:1;
+}
+.speed-unit {
+  font-family:var(--barlow); font-weight:600; font-size:.65rem;
+  letter-spacing:.2em; text-transform:uppercase; color:var(--gray);
+}
+
+.phys-list { display:flex; flex-direction:column; gap:28px; }
+.phys-item {
+  display:grid; grid-template-columns:48px 1fr;
+  gap:18px; align-items:start;
+}
+.phys-icon-wrap {
+  width:48px; height:48px;
+  background:rgba(200,16,46,.1);
+  border:1px solid rgba(200,16,46,.25);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.3rem;
+  flex-shrink:0;
+}
+.phys-name {
+  font-family:var(--barlow); font-weight:700; font-size:.82rem;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--white);
+  margin-bottom:4px;
+}
+.phys-desc {
+  font-family:var(--body); font-weight:300; font-size:.82rem;
+  color:var(--gray); line-height:1.65;
+}
+.phys-data {
+  font-family:var(--bebas); font-size:1.1rem; color:var(--gold);
+  letter-spacing:.04em; margin-top:4px;
+}
+
+/* ═══════════════════════════════════════════
+   LEGACY
+═══════════════════════════════════════════ */
+.legacy-section {
+  position:relative; z-index:1;
+  padding:120px 32px 0;
+  background:var(--deep);
+  overflow:hidden;
+  text-align:center;
+}
+.legacy-inner { max-width:900px; margin:0 auto; }
+.legacy-super {
+  font-family:var(--bebas);
+  font-size:clamp(6rem, 25vw, 22rem);
+  letter-spacing:-.02em; line-height:.85;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(200,169,81,.15);
+  user-select:none; pointer-events:none;
+  animation:legacyGlow 4s ease-in-out infinite;
+}
+@keyframes legacyGlow {
+  0%,100%{ -webkit-text-stroke-color:rgba(200,169,81,.12); }
+  50%    { -webkit-text-stroke-color:rgba(200,169,81,.28); }
+}
+.legacy-content { margin-top:-60px; position:relative; z-index:2; padding-bottom:120px; }
+.legacy-title {
+  font-family:var(--garamond); font-weight:300; font-style:italic;
+  font-size:clamp(1.2rem, 3.5vw, 2rem);
+  color:rgba(250,250,250,.7); line-height:1.6;
+  max-width:700px; margin:0 auto 40px;
+}
+.legacy-title strong { color:var(--gold-lt); font-style:normal; font-weight:400; font-size:1.2em; }
+
+.legacy-numbers {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:40px;
+  margin-top:48px;
+}
+.legacy-num {
+  text-align:center;
+}
+.lg-val {
+  font-family:var(--bebas); font-size:clamp(2.5rem, 8vw, 5rem);
+  color:var(--gold); letter-spacing:.02em; line-height:1;
+  display:block;
+}
+.lg-label {
+  font-family:var(--barlow); font-weight:600; font-size:.65rem;
+  letter-spacing:.2em; text-transform:uppercase; color:var(--gray);
+  display:block; margin-top:4px;
+}
+
+/* Red line at bottom */
+.legacy-line {
+  height:4px;
+  background:linear-gradient(90deg, transparent, var(--red), var(--gold), var(--red), transparent);
+  margin-top:80px;
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer {
+  background:var(--void);
+  padding:48px 32px 32px;
+  position:relative; z-index:1;
+  text-align:center;
+}
+.footer-cr7 {
+  font-family:var(--bebas); font-size:clamp(3rem, 12vw, 7rem);
+  color:transparent; -webkit-text-stroke:1px rgba(200,169,81,.2);
+  letter-spacing:.1em; margin-bottom:20px;
+  display:block;
+}
+.footer-links {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:24px;
+  margin-bottom:24px;
+}
+.footer-links a {
+  font-family:var(--barlow); font-weight:600; font-size:.65rem;
+  letter-spacing:.2em; text-transform:uppercase;
+  color:var(--gray); text-decoration:none;
+  transition:color .3s;
+}
+.footer-links a:hover { color:var(--gold); }
+.footer-copy {
+  font-family:var(--body); font-weight:300; font-size:.72rem;
+  color:rgba(255,255,255,.18);
+}
+.footer-siuu {
+  font-family:var(--bebas); font-size:2.5rem;
+  color:var(--red); letter-spacing:.15em;
+  margin-top:24px; display:block;
+  animation:siuuPulse 2s ease-in-out infinite;
+}
+@keyframes siuuPulse {
+  0%,100%{ opacity:.5; transform:scale(1); }
+  50%    { opacity:1; transform:scale(1.04); }
+}
+
+@media(min-width:768px){ nav { padding:22px 56px; } }
+
+/* ─ horizontal marquee ─ */
+.marquee-belt {
+  overflow:hidden; white-space:nowrap;
+  border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+  padding:14px 0; background:var(--deep); position:relative; z-index:1;
+}
+.marquee-track {
+  display:inline-flex; gap:48px;
+  animation:marquee 22s linear infinite;
+}
+.marquee-item {
+  font-family:var(--bebas); font-size:1rem; letter-spacing:.18em;
+  color:rgba(200,169,81,.35); text-transform:uppercase;
+  display:flex; align-items:center; gap:16px;
+}
+.marquee-item::after { content:'⬡'; color:var(--red); opacity:.4; }
+@keyframes marquee {
+  from { transform:translateX(0); }
+  to   { transform:translateX(-50%); }
+}
+
+</style>
+</head>
+<body>
+
+<div class="cur" id="curDot" style="position:fixed;top:0;left:0;z-index:99999;pointer-events:none">
+  <div class="cur-dot"></div>
+</div>
+<div class="cur" id="curRing" style="position:fixed;top:0;left:0">
+  <div class="cur-ring"></div>
+</div>
+
+<div id="prog"></div>
+<canvas id="canvas"></canvas>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a href="#" class="nav-brand">CR<em>7</em></a>
+  <ul class="nav-links">
+    <li><a href="#origin">Origins</a></li>
+    <li><a href="#career">Career</a></li>
+    <li><a href="#records">Records</a></li>
+    <li><a href="#trophies">Trophies</a></li>
+    <li><a href="#legacy">Legacy</a></li>
+  </ul>
+  <div class="nav-num">#7</div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-glow-red"></div>
+  <div class="hero-glow-gold"></div>
+  <div class="hero-watermark">CR7</div>
+
+  <div class="hero-content">
+    <div class="hero-intro">Portugal · Born 1985 · The GOAT</div>
+    <div class="hero-name">
+      <span class="cr">CRISTIANO</span>
+      <span class="ronaldo">RONALDO</span>
+    </div>
+    <div class="hero-num">7</div>
+
+    <p class="hero-tagline">
+      Il ne jouait pas pour être <strong>le meilleur</strong>.<br>
+      Il jouait pour être <strong>le seul.</strong>
+    </p>
+
+    <div class="hero-kpis">
+      <div class="kpi"><div class="kpi-num" data-count="900">0</div><div class="kpi-label">Buts en carrière</div></div>
+      <div class="kpi"><div class="kpi-num" data-count="5">0</div><div class="kpi-label">Ballon d'Or</div></div>
+      <div class="kpi"><div class="kpi-num" data-count="5">0</div><div class="kpi-label">Ligues des Champions</div></div>
+      <div class="kpi"><div class="kpi-num" data-count="35">0</div><div class="kpi-label">Trophées majeurs</div></div>
+      <div class="kpi"><div class="kpi-num" data-count="920">0</div><div class="kpi-label">Matches pro</div></div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-belt">
+  <div class="marquee-track" id="marquee">
+    <span class="marquee-item">Manchester United</span>
+    <span class="marquee-item">Real Madrid</span>
+    <span class="marquee-item">Juventus</span>
+    <span class="marquee-item">Sporting CP</span>
+    <span class="marquee-item">Al Nassr</span>
+    <span class="marquee-item">Portugal</span>
+    <span class="marquee-item">Champions League</span>
+    <span class="marquee-item">Ballon d'Or</span>
+    <span class="marquee-item">GOAT</span>
+    <span class="marquee-item">SIUUU</span>
+    <span class="marquee-item">Manchester United</span>
+    <span class="marquee-item">Real Madrid</span>
+    <span class="marquee-item">Juventus</span>
+    <span class="marquee-item">Sporting CP</span>
+    <span class="marquee-item">Al Nassr</span>
+    <span class="marquee-item">Portugal</span>
+    <span class="marquee-item">Champions League</span>
+    <span class="marquee-item">Ballon d'Or</span>
+    <span class="marquee-item">GOAT</span>
+    <span class="marquee-item">SIUUU</span>
+  </div>
+</div>
+
+<!-- ═══ ORIGIN ═══ -->
+<section class="origin-section" id="origin">
+  <div class="origin-inner">
+    <div class="origin-visual reveal-left">
+      <div class="origin-box">
+        <div class="origin-flag">
+          <div class="flag-stripe green"></div>
+          <div class="flag-stripe green"></div>
+          <div class="flag-stripe red"></div>
+          <div class="flag-stripe red"></div>
+          <div class="flag-stripe red"></div>
+        </div>
+        <div class="birth-date">5.02.1985</div>
+        <div class="birth-place">Funchal, Madeira — Portugal</div>
+        <div class="origin-divider"></div>
+        <p class="origin-quote">
+          « Né dans une famille modeste dans un quartier défavorisé,
+          quatrième enfant d'un jardinier municipal et d'une cuisinière.
+          <strong>Pas d'argent. Pas de confort. Seulement un ballon et une obsession.</strong> »
+        </p>
+        <span class="poverty-tag">L'enfant des favelas de Madère</span>
+      </div>
+    </div>
+
+    <div class="reveal-right">
+      <div class="section-label">I. Les Origines</div>
+      <h2 class="section-heading">Le Garçon<br>de <em>Madère</em></h2>
+      <br>
+      <p class="section-body">
+        Cristiano Ronaldo dos Santos Aveiro naît dans une famille pauvre à Funchal, la capitale de Madère. Son père, José Dinis Aveiro, est jardinier municipal alcoolique. Sa mère, Maria Dolores, fait la cuisine pour survivre. Ils sont quatre enfants dans un appartement minuscule sur les hauteurs de l'île.
+      </p>
+      <br>
+      <p class="section-body">
+        À 8 ans, il rejoint l'Andorinha, le club local. À 10 ans, le Nacional de Madère. À 12 ans, il prend un ferry seul pour rejoindre Lisbonne et le Sporting CP. Il pleure. Il a le mal du pays. Il est loin de sa famille pour la première fois. <strong style="color:var(--white);font-weight:400">Mais il ne rebrousse jamais chemin.</strong>
+      </p>
+      <br>
+      <p class="section-body">
+        Une malformation cardiaque à l'adolescence manque de lui coûter sa carrière. Opéré avec succès, il reprend l'entraînement dès le lendemain. Ce jour-là, la légende se forge au feu de la douleur.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TIMELINE ═══ -->
+<section class="timeline-section" id="career">
+  <div class="timeline-inner">
+    <div class="timeline-header">
+      <div class="section-label reveal">II. La Trajectoire</div>
+      <h2 class="section-heading reveal">Un Parcours<br><em>Hors Normes</em></h2>
+    </div>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-club">
+          <div class="tl-dot"></div>
+          <div class="tl-club-badge">🟢</div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-year">2002 — 2003</div>
+          <div class="tl-club-name">SPORTING CP</div>
+          <p class="tl-body">À seulement 17 ans, il signe son premier contrat professionnel avec le Sporting de Lisbonne. Un match suffit : lors d'un match de présaison contre Manchester United, Sir Alex Ferguson est tellement impressionné qu'il ordonne immédiatement le transfert.</p>
+          <div class="tl-goals">31 matches · 5 buts · 7 passes décisives</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-club">
+          <div class="tl-dot"></div>
+          <div class="tl-club-badge">🔴</div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-year">2003 — 2009</div>
+          <div class="tl-club-name">MANCHESTER UNITED</div>
+          <p class="tl-body">Six ans à Old Trafford pour transformer un adolescent talentueux mais irrégulier en phénomène mondial. Trois titres de Premier League, une Ligue des Champions en 2008, et son premier Ballon d'Or. Le numéro 7 devient sacré.</p>
+          <div class="tl-trophies">
+            <span class="tl-trophy">×3 Premier League</span>
+            <span class="tl-trophy">×1 Champions League</span>
+            <span class="tl-trophy">×1 Ballon d'Or</span>
+          </div>
+          <div class="tl-goals">292 matches · 118 buts</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-club">
+          <div class="tl-dot"></div>
+          <div class="tl-club-badge">⚪</div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-year">2009 — 2018</div>
+          <div class="tl-club-name">REAL MADRID</div>
+          <p class="tl-body">Le transfert à 94 millions d'euros, record mondial à l'époque. Neuf saisons de pur génie. 450 buts, meilleur buteur de l'histoire du club. Quatre Ligue des Champions, quatre Ballon d'Or supplémentaires. La Decima. La Undecima. Il devient <em>El Fenomeno de Madrid.</em></p>
+          <div class="tl-trophies">
+            <span class="tl-trophy">×4 Champions League</span>
+            <span class="tl-trophy">×4 Ballon d'Or</span>
+            <span class="tl-trophy">×2 Liga</span>
+          </div>
+          <div class="tl-goals">438 matches · 450 buts — Record du club</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-club">
+          <div class="tl-dot"></div>
+          <div class="tl-club-badge">⚫</div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-year">2018 — 2021</div>
+          <div class="tl-club-name">JUVENTUS</div>
+          <p class="tl-body">À 33 ans, il prouve que l'âge n'est qu'un chiffre. Meilleur buteur de Serie A deux saisons consécutives, il réalise quelque chose qu'aucun joueur n'avait accompli : avoir été meilleur buteur des trois premières ligues européennes (Angleterre, Espagne, Italie).</p>
+          <div class="tl-trophies">
+            <span class="tl-trophy">×2 Serie A</span>
+            <span class="tl-trophy">×2 Coppa Italia</span>
+          </div>
+          <div class="tl-goals">134 matches · 101 buts</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-club">
+          <div class="tl-dot"></div>
+          <div class="tl-club-badge">🔴</div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-year">2021 — 2022</div>
+          <div class="tl-club-name">MANCHESTER UNITED (Retour)</div>
+          <p class="tl-body">Retour à la maison. Il marque dès sa première apparition. 24 buts en saison. Mais le club est en reconstruction. En décembre 2022, il quitte d'un commun accord après une interview controversée. La fin d'une ère. Le début d'une autre.</p>
+          <div class="tl-goals">54 matches · 27 buts</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-club">
+          <div class="tl-dot"></div>
+          <div class="tl-club-badge" style="background:rgba(200,169,81,.15)">🌙</div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-year">2023 — Présent</div>
+          <div class="tl-club-name">AL NASSR</div>
+          <p class="tl-body">Il choisit l'Arabie Saoudite et le Al Nassr FC. Un choix audacieux qui ouvre un nouveau chapitre. Il explose les records de la Saudi Pro League, porte son total à plus de 900 buts en carrière et prouve qu'à près de 40 ans, il continue de marquer l'histoire.</p>
+          <div class="tl-trophies">
+            <span class="tl-trophy">Record Saudi League</span>
+          </div>
+          <div class="tl-goals">+80 buts · Toujours en activité</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ATTRIBUTES ═══ -->
+<section class="attributes-section" id="attributes">
+  <div class="attr-inner">
+    <div class="reveal-left">
+      <div class="section-label">III. L'Athlète</div>
+      <h2 class="section-heading">Des <em>Attributs</em><br>Hors Catégorie</h2>
+      <br>
+      <p class="section-body" style="max-width:480px;">
+        Ronaldo n'est pas naturellement le plus doué. Il s'est fabriqué, millimètre par millimètre, répétition après répétition. Son corps est une œuvre d'art fonctionnelle, résultat de milliers d'heures de travail acharné.
+      </p>
+      <br>
+      <div class="attr-bars">
+        <div class="attr-row">
+          <div class="attr-meta"><span class="attr-name">Finition</span><span class="attr-val">97</span></div>
+          <div class="attr-track"><div class="attr-fill" data-w="97"></div></div>
+        </div>
+        <div class="attr-row">
+          <div class="attr-meta"><span class="attr-name">Jeu Aérien</span><span class="attr-val">95</span></div>
+          <div class="attr-track"><div class="attr-fill" data-w="95"></div></div>
+        </div>
+        <div class="attr-row">
+          <div class="attr-meta"><span class="attr-name">Frappe de balle</span><span class="attr-val">96</span></div>
+          <div class="attr-track"><div class="attr-fill" data-w="96"></div></div>
+        </div>
+        <div class="attr-row">
+          <div class="attr-meta"><span class="attr-name">Vitesse</span><span class="attr-val">93</span></div>
+          <div class="attr-track"><div class="attr-fill" data-w="93"></div></div>
+        </div>
+        <div class="attr-row">
+          <div class="attr-meta"><span class="attr-name">Puissance Physique</span><span class="attr-val">91</span></div>
+          <div class="attr-track"><div class="attr-fill" data-w="91"></div></div>
+        </div>
+        <div class="attr-row">
+          <div class="attr-meta"><span class="attr-name">Coup Franc</span><span class="attr-val">94</span></div>
+          <div class="attr-track"><div class="attr-fill" data-w="94"></div></div>
+        </div>
+        <div class="attr-row">
+          <div class="attr-meta"><span class="attr-name">Mentalité</span><span class="attr-val">99</span></div>
+          <div class="attr-track"><div class="attr-fill" data-w="99"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal-right">
+      <canvas id="radar-canvas" width="400" height="400"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RECORDS ═══ -->
+<section class="records-section" id="records">
+  <div class="records-inner">
+    <div class="records-header reveal">
+      <div class="section-label">IV. Les Records</div>
+      <h2 class="section-heading">L'Homme des<br><em>Records Éternels</em></h2>
+    </div>
+    <div class="records-grid">
+      <div class="record-card highlight">
+        <span class="rec-icon">⚽</span>
+        <div class="rec-num" data-count="900">0</div>
+        <div class="rec-label">Buts en carrière</div>
+        <div class="rec-note">Le plus grand buteur de l'histoire du football</div>
+      </div>
+      <div class="record-card">
+        <span class="rec-icon">🏆</span>
+        <div class="rec-num" data-count="5">0</div>
+        <div class="rec-label">Ballon d'Or</div>
+        <div class="rec-note">2008, 2013, 2014, 2016, 2017</div>
+      </div>
+      <div class="record-card">
+        <span class="rec-icon">👑</span>
+        <div class="rec-num" data-count="5">0</div>
+        <div class="rec-label">Champions League</div>
+        <div class="rec-note">Record du nombre de titres par joueur</div>
+      </div>
+      <div class="record-card">
+        <span class="rec-icon">🌍</span>
+        <div class="rec-num" data-count="130">0</div>
+        <div class="rec-label">Buts Int. Portugal</div>
+        <div class="rec-note">Record mondial de buts en sélection</div>
+      </div>
+      <div class="record-card">
+        <span class="rec-icon">🥇</span>
+        <div class="rec-num" data-count="4">0</div>
+        <div class="rec-label">Souliers d'Or</div>
+        <div class="rec-note">Meilleur buteur européen 2008, 2011, 2014, 2015</div>
+      </div>
+      <div class="record-card">
+        <span class="rec-icon">📸</span>
+        <div class="rec-num" data-count="632">0</div>
+        <div class="rec-label">Millions d'abonnés</div>
+        <div class="rec-note">Compte Instagram le plus suivi au monde</div>
+      </div>
+      <div class="record-card">
+        <span class="rec-icon">🦁</span>
+        <div class="rec-num" data-count="196">0</div>
+        <div class="rec-label">Sélections Portugal</div>
+        <div class="rec-note">Record mondial de sélections masculines</div>
+      </div>
+      <div class="record-card highlight">
+        <span class="rec-icon">🎖</span>
+        <div class="rec-num" data-count="450">0</div>
+        <div class="rec-label">Buts — Real Madrid</div>
+        <div class="rec-note">Record absolu du club, encore imbattu</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MINDSET ═══ -->
+<section class="mindset-section">
+  <div class="mindset-inner">
+    <div class="section-label reveal">V. La Mentalité</div>
+    <h2 class="section-heading reveal" style="margin-bottom:56px">Ce Qui Forge<br>un <em>Champion</em></h2>
+
+    <div class="quotes-grid">
+      <div class="quote-block">
+        <p class="quote-text">« Les talents viennent en dormant. Les champions se forgent quand tout le monde dort. »</p>
+        <div class="quote-attr">— Cristiano Ronaldo</div>
+      </div>
+      <div class="quote-block">
+        <p class="quote-text">« Je m'entraîne comme si j'étais encore le joueur le plus pauvre de l'équipe. Parce que je sais d'où je viens. »</p>
+        <div class="quote-attr">— Cristiano Ronaldo</div>
+      </div>
+      <div class="quote-block">
+        <p class="quote-text">« Votre héritage est déterminé par ce que vous faites quand personne ne regarde. Je m'entraîne toujours comme si le monde entier regardait. »</p>
+        <div class="quote-attr">— Cristiano Ronaldo</div>
+      </div>
+      <div class="quote-block">
+        <p class="quote-text">« Je ne compare pas. Je m'améliore chaque jour. Je me compare à hier. Pas aux autres. »</p>
+        <div class="quote-attr">— Cristiano Ronaldo</div>
+      </div>
+    </div>
+
+    <div class="work-banner reveal">
+      <div class="work-stat">
+        <span class="work-stat-num">5h</span>
+        <span class="work-stat-label">D'entraînement quotidien</span>
+      </div>
+      <div class="work-stat">
+        <span class="work-stat-num">3500</span>
+        <span class="work-stat-label">Abdos par jour en régime</span>
+      </div>
+      <div class="work-stat">
+        <span class="work-stat-num">8%</span>
+        <span class="work-stat-label">Masse graisseuse corporelle</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TROPHIES ═══ -->
+<section class="trophies-section" id="trophies">
+  <div class="trophies-inner">
+    <div class="trophies-header">
+      <div class="section-label reveal">VI. Le Palmarès</div>
+      <h2 class="section-heading reveal">Un Palmarès<br><em>Légendaire</em></h2>
+    </div>
+    <div class="trophies-grid">
+      <div class="trophy-card">
+        <span class="trophy-icon">🏆</span>
+        <div class="trophy-count" data-count="5">0</div>
+        <div class="trophy-name">UEFA Champions League</div>
+        <p class="trophy-desc">2007-08 (Man Utd) · 2013-14 · 2015-16 · 2016-17 · 2017-18 (Real Madrid). Meilleur buteur de l'histoire de la compétition avec plus de 140 buts.</p>
+        <span class="trophy-badge">RECORD</span>
+      </div>
+      <div class="trophy-card">
+        <span class="trophy-icon">🥇</span>
+        <div class="trophy-count" data-count="5">0</div>
+        <div class="trophy-name">Ballon d'Or</div>
+        <p class="trophy-desc">2008, 2013, 2014, 2016, 2017. Cinq Ballons d'Or en dix ans — une domination qui transcende les générations et les époques.</p>
+        <span class="trophy-badge">ÉLITE</span>
+      </div>
+      <div class="trophy-card">
+        <span class="trophy-icon">⚽</span>
+        <div class="trophy-count" data-count="7">0</div>
+        <div class="trophy-name">Championnats Nationaux</div>
+        <p class="trophy-desc">3× Premier League, 2× La Liga, 2× Serie A. Le seul joueur de l'histoire à avoir été meilleur buteur des 3 plus grands championnats européens.</p>
+        <span class="trophy-badge">UNIQUE</span>
+      </div>
+      <div class="trophy-card">
+        <span class="trophy-icon">🌍</span>
+        <div class="trophy-count" data-count="1">0</div>
+        <div class="trophy-name">Euro 2016 — Portugal</div>
+        <p class="trophy-desc">Sa plus grande émotion personnelle. Il quitte la finale sur blessure, mais guide son équipe depuis le bord du terrain, en larmes, avant de se transformer en guerrier.</p>
+        <span class="trophy-badge">ÉMOTION</span>
+      </div>
+      <div class="trophy-card">
+        <span class="trophy-icon">🌟</span>
+        <div class="trophy-count" data-count="4">0</div>
+        <div class="trophy-name">Soulier d'Or Européen</div>
+        <p class="trophy-desc">2008, 2011, 2014, 2015. Quatre fois meilleur buteur du football européen. Une performance qui n'appartient qu'à lui seul dans l'histoire moderne.</p>
+        <span class="trophy-badge">RECORD</span>
+      </div>
+      <div class="trophy-card">
+        <span class="trophy-icon">🏅</span>
+        <div class="trophy-count" data-count="3">0</div>
+        <div class="trophy-name">FIFA Best Player</div>
+        <p class="trophy-desc">Élu meilleur joueur de la FIFA en 2008, 2016 et 2017. La reconnaissance officielle du football mondial pour un demi-dieu humain.</p>
+        <span class="trophy-badge">MONDE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PHYSICAL ═══ -->
+<section class="physical-section">
+  <div class="physical-inner">
+    <div class="reveal-left">
+      <div class="section-label">VII. La Machine</div>
+      <h2 class="section-heading" style="margin-bottom:32px">Un Corps<br><em>Sculptural</em></h2>
+
+      <div class="phys-list">
+        <div class="phys-item">
+          <div class="phys-icon-wrap">⚡</div>
+          <div>
+            <div class="phys-name">Vitesse maximale</div>
+            <p class="phys-desc">Sa vitesse maximale mesurée lors d'un sprint en match dépasse celle de la plupart des sprinters professionnels.</p>
+            <div class="phys-data">34.06 km/h — record personnel mesuré</div>
+          </div>
+        </div>
+        <div class="phys-item">
+          <div class="phys-icon-wrap">🦅</div>
+          <div>
+            <div class="phys-name">Détente verticale</div>
+            <p class="phys-desc">Sa détente est comparable à un joueur NBA. Il atteint une hauteur de 2,93 mètres lors de ses têtes les plus spectaculaires.</p>
+            <div class="phys-data">78 cm de détente — niveau athlète olympique</div>
+          </div>
+        </div>
+        <div class="phys-item">
+          <div class="phys-icon-wrap">💪</div>
+          <div>
+            <div class="phys-name">Puissance de frappe</div>
+            <p class="phys-desc">Sa frappe de balle sur coup franc atteint des vitesses qui dépassent la capacité de réaction humaine des gardiens.</p>
+            <div class="phys-data">130 km/h — vitesse de frappe maximale</div>
+          </div>
+        </div>
+        <div class="phys-item">
+          <div class="phys-icon-wrap">🫀</div>
+          <div>
+            <div class="phys-name">Capacité VO2 Max</div>
+            <p class="phys-desc">À 36 ans, son VO2 Max — la mesure ultime de la capacité aérobie — était encore comparable à celui d'un athlète de 20 ans.</p>
+            <div class="phys-data">VO2 Max : 64 ml/kg/min — niveau élite</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="speed-visual reveal-right">
+      <div class="speedometer-wrap">
+        <canvas id="speedCanvas" width="340" height="280"></canvas>
+        <div class="speed-center">
+          <div class="speed-num" id="speedNum">0</div>
+          <div class="speed-unit">km/h</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LEGACY ═══ -->
+<section class="legacy-section" id="legacy">
+  <div class="legacy-inner">
+    <div class="legacy-super reveal">GOAT</div>
+    <div class="legacy-content reveal">
+      <p class="legacy-title">
+        Il ne s'agit plus de football.<br>
+        Il s'agit de <strong>ce que l'être humain peut accomplir</strong><br>
+        lorsqu'il refuse de se laisser limiter<br>
+        par la peur, la fatigue ou le doute.
+      </p>
+      <p class="section-body" style="max-width:620px;margin:0 auto;text-align:center">
+        L'héritage de Cristiano Ronaldo dépasse largement les statistiques. Il a redéfini ce que signifie être un athlète professionnel au XXIe siècle. Son dévouement, sa rigueur et son perfectionnisme absolu ont élevé les standards du sport mondial. Des millions d'enfants à travers le monde ont décidé de travailler plus dur parce qu'ils ont regardé CR7 jouer.
+      </p>
+      <div class="legacy-numbers">
+        <div class="legacy-num">
+          <span class="lg-val" data-count="900">0</span>
+          <span class="lg-label">Buts totaux</span>
+        </div>
+        <div class="legacy-num">
+          <span class="lg-val" data-count="39">0</span>
+          <span class="lg-label">Ans. Toujours là.</span>
+        </div>
+        <div class="legacy-num">
+          <span class="lg-val" data-count="35">0</span>
+          <span class="lg-label">Trophées majeurs</span>
+        </div>
+        <div class="legacy-num">
+          <span class="lg-val" data-count="1">0</span>
+          <span class="lg-label">GOAT</span>
+        </div>
+      </div>
+    </div>
+    <div class="legacy-line"></div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <span class="footer-cr7">CR7</span>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">Facebook</a>
+    <a href="#">Twitter/X</a>
+    <a href="#">CR7 Brand</a>
+    <a href="#">Fondation CR7</a>
+  </div>
+  <p class="footer-copy">© 2025 Cristiano Ronaldo — Tous droits réservés · Page tribute non officielle</p>
+  <span class="footer-siuu">SIUUU</span>
+</footer>
+
+<script>
+/* ════════════════════════════════════════
+   CURSOR
+════════════════════════════════════════ */
+const dot  = document.getElementById('curDot');
+const ring = document.getElementById('curRing');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e=>{mx=e.clientX; my=e.clientY;});
+(function loop(){
+  rx+=(mx-rx)*.15; ry+=(my-ry)*.15;
+  dot.style.left  = mx+'px'; dot.style.top  = my+'px';
+  ring.style.left = rx+'px'; ring.style.top = ry+'px';
+  requestAnimationFrame(loop);
+})();
+
+/* ════════════════════════════════════════
+   SCROLL PROGRESS
+════════════════════════════════════════ */
+window.addEventListener('scroll',()=>{
+  const p = window.scrollY/(document.body.scrollHeight-innerHeight)*100;
+  document.getElementById('prog').style.width=p+'%';
+});
+
+/* ════════════════════════════════════════
+   HERO PARTICLES CANVAS
+════════════════════════════════════════ */
+const cv = document.getElementById('canvas');
+const cx = cv.getContext('2d');
+let particles=[];
+
+function resizeCanvas(){
+  cv.width=window.innerWidth;
+  cv.height=window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize',resizeCanvas);
+
+class Particle{
+  constructor(){this.reset();}
+  reset(){
+    this.x=Math.random()*cv.width;
+    this.y=Math.random()*cv.height;
+    this.r=Math.random()*1.5+0.3;
+    this.vx=(Math.random()-.5)*.4;
+    this.vy=-Math.random()*.6-.2;
+    this.alpha=Math.random()*.6+.1;
+    this.gold=Math.random()>.6;
+    this.life=0;
+    this.maxLife=200+Math.random()*300;
+  }
+  update(){
+    this.x+=this.vx; this.y+=this.vy;
+    this.life++;
+    if(this.life>this.maxLife||this.y<-10) this.reset();
+    const p=this.life/this.maxLife;
+    this.currentAlpha=this.alpha*(1-p)*Math.sin(p*Math.PI);
+  }
+  draw(){
+    cx.beginPath();
+    cx.arc(this.x,this.y,this.r,0,Math.PI*2);
+    cx.fillStyle=this.gold
+      ? `rgba(200,169,81,${this.currentAlpha})`
+      : `rgba(200,16,46,${this.currentAlpha*.5})`;
+    cx.fill();
+  }
+}
+
+for(let i=0;i<120;i++) particles.push(new Particle());
+
+function animateParticles(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  particles.forEach(p=>{p.update(); p.draw();});
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+/* ════════════════════════════════════════
+   HERO KPI COUNTERS (fast, on load)
+════════════════════════════════════════ */
+function countUp(el, target, duration=1800, suffix=''){
+  let start=null;
+  const step=ts=>{
+    if(!start)start=ts;
+    const prog=Math.min((ts-start)/duration,1);
+    const ease=1-Math.pow(1-prog,3);
+    el.textContent=(target>10?Math.floor(ease*target):Math.floor(ease*target))+suffix;
+    if(prog<1)requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.querySelectorAll('.kpi-num[data-count]').forEach(el=>{
+      countUp(el,+el.dataset.count,1600);
+    });
+  },1800);
+});
+
+/* ════════════════════════════════════════
+   INTERSECTION OBSERVER — REVEALS
+════════════════════════════════════════ */
+const obsRev=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obsRev.observe(el));
+
+/* Timeline stagger */
+document.querySelectorAll('.tl-item').forEach((el,i)=>{
+  const o=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) setTimeout(()=>el.classList.add('visible'),i*120);
+    });
+  },{threshold:.1});
+  o.observe(el);
+});
+
+/* Record cards stagger */
+document.querySelectorAll('.record-card').forEach((el,i)=>{
+  const o=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) setTimeout(()=>el.classList.add('visible'),i*70);
+    });
+  },{threshold:.1});
+  o.observe(el);
+});
+
+/* Trophy cards */
+document.querySelectorAll('.trophy-card').forEach((el,i)=>{
+  const o=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) setTimeout(()=>el.classList.add('visible'),i*100);
+    });
+  },{threshold:.1});
+  o.observe(el);
+});
+
+/* Quote blocks */
+document.querySelectorAll('.quote-block').forEach((el,i)=>{
+  const o=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) setTimeout(()=>el.classList.add('visible'),i*150);
+    });
+  },{threshold:.1});
+  o.observe(el);
+});
+
+/* How steps */
+document.querySelectorAll('.how-step').forEach((el,i)=>{
+  const o=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) setTimeout(()=>el.classList.add('visible'),i*120);
+    });
+  },{threshold:.1});
+  o.observe(el);
+});
+
+/* ════════════════════════════════════════
+   ATTRIBUTE BARS
+════════════════════════════════════════ */
+const attrObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.attr-fill').forEach(bar=>{
+        setTimeout(()=>{bar.style.width=bar.dataset.w+'%';},200);
+      });
+      attrObs.unobserve(e.target);
+    }
+  });
+},{threshold:.3});
+const attrSection=document.querySelector('.attributes-section');
+if(attrSection) attrObs.observe(attrSection);
+
+/* ════════════════════════════════════════
+   SCROLL-TRIGGERED COUNTERS
+════════════════════════════════════════ */
+const cntObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const els=e.target.querySelectorAll('[data-count]');
+      els.forEach((el,i)=>{
+        setTimeout(()=>countUp(el,+el.dataset.count,1400),i*80);
+      });
+      cntObs.unobserve(e.target);
+    }
+  });
+},{threshold:.2});
+document.querySelectorAll('.records-section,.trophies-section,.legacy-section').forEach(s=>cntObs.observe(s));
+
+/* ════════════════════════════════════════
+   RADAR CANVAS
+════════════════════════════════════════ */
+function drawRadar(){
+  const c=document.getElementById('radar-canvas');
+  if(!c)return;
+  const ctx=c.getContext('2d');
+  const W=c.width, H=c.height;
+  const cx2=W/2, cy2=H/2;
+  const R=Math.min(W,H)*0.38;
+
+  const stats=[
+    {label:'Finition',  val:.97},
+    {label:'Vitesse',   val:.93},
+    {label:'Frappe',    val:.96},
+    {label:'Jeu Aérien',val:.95},
+    {label:'Coup Franc',val:.94},
+    {label:'Mentalité', val:.99},
+  ];
+  const N=stats.length;
+
+  ctx.clearRect(0,0,W,H);
+
+  // Grid
+  for(let ring=1;ring<=5;ring++){
+    const r2=(ring/5)*R;
+    ctx.beginPath();
+    for(let i=0;i<N;i++){
+      const angle=(i/N)*Math.PI*2-Math.PI/2;
+      const x=cx2+r2*Math.cos(angle);
+      const y=cy2+r2*Math.sin(angle);
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle=`rgba(200,169,81,${ring===5?.18:.08})`;
+    ctx.lineWidth=ring===5?1:.5;
+    ctx.stroke();
+  }
+
+  // Axes
+  for(let i=0;i<N;i++){
+    const angle=(i/N)*Math.PI*2-Math.PI/2;
+    ctx.beginPath();
+    ctx.moveTo(cx2,cy2);
+    ctx.lineTo(cx2+R*Math.cos(angle), cy2+R*Math.sin(angle));
+    ctx.strokeStyle='rgba(200,169,81,.12)';
+    ctx.lineWidth=.8;
+    ctx.stroke();
+  }
+
+  // Fill
+  ctx.beginPath();
+  stats.forEach((s,i)=>{
+    const angle=(i/N)*Math.PI*2-Math.PI/2;
+    const r2=s.val*R;
+    const x=cx2+r2*Math.cos(angle);
+    const y=cy2+r2*Math.sin(angle);
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  });
+  ctx.closePath();
+  const grad=ctx.createRadialGradient(cx2,cy2,0,cx2,cy2,R);
+  grad.addColorStop(0,'rgba(200,16,46,.4)');
+  grad.addColorStop(1,'rgba(200,169,81,.15)');
+  ctx.fillStyle=grad;
+  ctx.fill();
+  ctx.strokeStyle='rgba(200,169,81,.7)';
+  ctx.lineWidth=1.5;
+  ctx.stroke();
+
+  // Dots
+  stats.forEach((s,i)=>{
+    const angle=(i/N)*Math.PI*2-Math.PI/2;
+    const r2=s.val*R;
+    const x=cx2+r2*Math.cos(angle);
+    const y=cy2+r2*Math.sin(angle);
+    ctx.beginPath();
+    ctx.arc(x,y,4,0,Math.PI*2);
+    ctx.fillStyle='#C8A951';
+    ctx.shadowBlur=10; ctx.shadowColor='#C8A951';
+    ctx.fill();
+    ctx.shadowBlur=0;
+  });
+
+  // Labels
+  ctx.font='bold 11px "Barlow Condensed", sans-serif';
+  ctx.letterSpacing='1px';
+  stats.forEach((s,i)=>{
+    const angle=(i/N)*Math.PI*2-Math.PI/2;
+    const r2=(R+26);
+    const x=cx2+r2*Math.cos(angle);
+    const y=cy2+r2*Math.sin(angle);
+    ctx.fillStyle='rgba(250,250,250,.55)';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillText(s.label.toUpperCase(),x,y);
+  });
+}
+drawRadar();
+
+/* ════════════════════════════════════════
+   SPEEDOMETER
+════════════════════════════════════════ */
+let speedVal=0, targetSpeed=34;
+function drawSpeed(val){
+  const c=document.getElementById('speedCanvas');
+  if(!c)return;
+  const ctx=c.getContext('2d');
+  const W=c.width, H=c.height;
+  const cx2=W/2, cy2=H/2+20;
+  const R=110;
+  ctx.clearRect(0,0,W,H);
+
+  const startAngle=Math.PI*.75;
+  const endAngle=Math.PI*.25+Math.PI*2;
+  const totalAngle=endAngle-startAngle;
+  const pct=Math.min(val/40,1);
+
+  // Track
+  ctx.beginPath();
+  ctx.arc(cx2,cy2,R,startAngle,endAngle);
+  ctx.strokeStyle='rgba(255,255,255,.06)';
+  ctx.lineWidth=14; ctx.lineCap='round';
+  ctx.stroke();
+
+  // Fill
+  if(pct>0){
+    const grad=ctx.createLinearGradient(cx2-R,cy2,cx2+R,cy2);
+    grad.addColorStop(0,'#C8102E');
+    grad.addColorStop(1,'#C8A951');
+    ctx.beginPath();
+    ctx.arc(cx2,cy2,R,startAngle,startAngle+totalAngle*pct);
+    ctx.strokeStyle=grad;
+    ctx.lineWidth=14; ctx.lineCap='round';
+    ctx.stroke();
+
+    // Glow
+    ctx.beginPath();
+    ctx.arc(cx2,cy2,R,startAngle,startAngle+totalAngle*pct);
+    ctx.strokeStyle='rgba(200,169,81,.25)';
+    ctx.lineWidth=22; ctx.lineCap='round';
+    ctx.stroke();
+  }
+
+  // Ticks
+  for(let i=0;i<=8;i++){
+    const a=startAngle+(totalAngle*i/8);
+    const x1=cx2+(R-20)*Math.cos(a), y1=cy2+(R-20)*Math.sin(a);
+    const x2=cx2+(R-28)*Math.cos(a), y2=cy2+(R-28)*Math.sin(a);
+    ctx.beginPath();
+    ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
+    ctx.strokeStyle='rgba(200,169,81,.3)';
+    ctx.lineWidth=1.5; ctx.lineCap='round';
+    ctx.stroke();
+  }
+
+  // Needle
+  const needleAngle=startAngle+totalAngle*pct;
+  const nx=cx2+(R-14)*Math.cos(needleAngle);
+  const ny=cy2+(R-14)*Math.sin(needleAngle);
+  ctx.beginPath();
+  ctx.arc(nx,ny,5,0,Math.PI*2);
+  ctx.fillStyle='#C8A951';
+  ctx.shadowBlur=16; ctx.shadowColor='#C8A951';
+  ctx.fill(); ctx.shadowBlur=0;
+}
+drawSpeed(0);
+
+const speedObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=document.getElementById('speedNum');
+      const start=performance.now();
+      const dur=2000;
+      function anim(ts){
+        const p=Math.min((ts-start)/dur,1);
+        const ease=1-Math.pow(1-p,3);
+        const v=ease*targetSpeed;
+        speedVal=v;
+        drawSpeed(v);
+        if(el) el.textContent=v.toFixed(1);
+        if(p<1)requestAnimationFrame(anim);
+      }
+      requestAnimationFrame(anim);
+      speedObs.unobserve(e.target);
+    }
+  });
+},{threshold:.3});
+const physSec=document.querySelector('.physical-section');
+if(physSec) speedObs.observe(physSec);
+
+</script>
+</body>
+</html>
